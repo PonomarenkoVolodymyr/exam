@@ -1,0 +1,68 @@
+@use './colors.scss' as *;
+
+header {
+    padding: 50px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+
+    li {
+        font-size: 1.3rem;
+        font-family: 'Comfortaa', sans-serif;
+
+
+        &:hover {
+            color: $black_color;
+            cursor: pointer;
+        }
+    }
+}
+
+.logo-wrap {
+    width: 150px;
+    color: $black_color ;
+    font-size: 1.5em;
+
+}
+
+main {
+    text-align: center;
+}
+
+h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    color: $black_color;
+    text-transform: uppercase;
+    font-family: 'Comfortaa', sans-serif;
+    margin-bottom: 15px;
+
+    span {
+        color: $title_accent_color;
+    }
+}
+
+.sub-title {
+    font-family: 'Comfortaa', sans-serif;
+    font-weight: 400;
+    font-size: 2rem;
+    margin-bottom: 30px;
+    color: $text-color;
+}
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 50px;
+    margin: 0 auto;
+}
