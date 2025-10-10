@@ -1,0 +1,48 @@
+@use '../colors.scss' as *;
+
+.work-container {
+    margin: 145px 50px 100px 110px;
+    height: 70vh;
+    // border-radius: 40px;
+
+}
+
+.clinic-nav-wrap {
+    position: relative;
+}
+
+.clinic-nav {
+    position: absolute;
+    left: 0;
+    top: -140px;
+
+    display: flex;
+    gap: 20px;
+    text-align: center;
+}
+
+.clinic-nav-btn {
+    font-family: 'Roboto', sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    padding: 13px 20px;
+    color: $text-color;
+    font-size: 1.1rem;
+    background-color: transparent;
+    border: 1px solid $text-color;
+    border-radius: 40px;
+    text-decoration: none;
+
+    &.active {
+        color: $white_color;
+        background-color: $black_color;
+        border-color: $black-color;
+    }
+
+    &:hover {
+        color: $black_color;
+        background-color: $accent_color;
+        border-color: $accent_color ;
+    }
+
+}

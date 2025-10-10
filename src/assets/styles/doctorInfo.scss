@@ -1,0 +1,47 @@
+@use './colors.scss' as *;
+
+.doctor-info-wrap {
+    position: fixed;
+    top: 50px;
+    right: 50px;
+}
+
+.doc-pic {
+    display: inline-block;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: $primari_white_color;
+    overflow: hidden;
+    position: relative;
+
+
+    .doc-img {
+        width: 50%;
+        position: absolute;
+        top: 5px;
+        left: 50%;
+        transform: translateX(-50%);
+
+    }
+
+}
+
+.doc-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.doc {
+    text-align: start;
+
+    .position {
+        margin-bottom: 3px;
+    }
+
+    .doc-email {
+        color: $black_color;
+    }
+
+}

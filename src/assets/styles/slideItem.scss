@@ -38,11 +38,11 @@
 
 .slide-content {
     padding: 20px;
-    flex-grow: 1; // занимает оставшиеся 40%
+    flex-grow: 1;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    min-height: 0; // важно для правильной работы flex
+    min-height: 0;
 }
 
 .slide-title {
@@ -51,13 +51,12 @@
     color: $black-color;
     margin: 0 0 10px 0;
     display: -webkit-box;
-    -webkit-line-clamp: 3; // максимум 3 строки
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
     line-height: 1.4;
-    min-height: calc(1.4em * 3); // фиксированная высота под 3 строки
+    min-height: calc(1.4em * 3);
 
-    // Fallback для браузеров без поддержки line-clamp
     max-height: calc(1.4em * 3);
     overflow: hidden;
 }
@@ -67,14 +66,14 @@
     font-size: 0.9rem;
     color: $text-color;
     opacity: 0.7;
-    margin-top: auto; // прижимаем дату к низу
-    flex-shrink: 0; // запрещаем сжатие
+    margin-top: auto;
+    flex-shrink: 0;
 }
 
-// Адаптивность
+
 @media (max-width: 768px) {
     .slide-item {
-        height: 350px; // немного меньше на мобильных
+        height: 350px; // 
     }
 
     .slide-content {
@@ -83,7 +82,7 @@
 
     .slide-title {
         font-size: 0.9rem;
-        min-height: calc(1.4em * 3); // сохраняем 3 строки
+        min-height: calc(1.4em * 3);
     }
 }
 
@@ -93,7 +92,7 @@
     }
 
     .slide-title {
-        -webkit-line-clamp: 2; // на очень маленьких экранах 2 строки
+        -webkit-line-clamp: 2;
         min-height: calc(1.4em * 2);
     }
 }

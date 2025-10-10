@@ -1,6 +1,35 @@
+import { useState } from 'react';
 import '../assets/styles/login.scss'
+import {auth} from '../firebase'
+import {signInWithEmailAndPassword} from 'firebase/auth';
+import { toast } from 'react-toastify';
+import { NavLink } from 'react-router-dom';
 
 const Login = ({onClose }) => {
+  const [userEmail, setUserEmail]=useState('')
+  const [pass, setPass]=useState('')
+
+
+  const loginUser = async (e) => {
+    e.preventDefault()
+      try {
+        const userCredential = await signInWithEmailAndPassword(
+          auth, 
+          userEmail, 
+          pass
+        );
+        
+        toast.success(`Вхід виконано:  ${userCredential.user.email}`);
+        <NavLink to={'/cabinet'}></NavLink>
+        return console.log(userCredential.user);
+        
+        
+      } catch (error) {
+        toast.error('Помилка! Перевірте коректність логіну та паролю');
+        
+        throw error;
+      }
+    };
 
   return (
     <>
@@ -9,16 +38,16 @@ const Login = ({onClose }) => {
       <h2>Вхід в систему</h2>
      
       <div class="form-wrap">
-            <form method="post" id="customer-info" name="customer_info">
+            <form onSubmit={loginUser} id="login" name="login">
                 <div class="field">
-                    <input type="email" name="email" id="email" placeholder="" required/>
+                    <input onChange={(e)=>setUserEmail(e.target.value)} value={userEmail}  type="email" name="email" id="email" placeholder="" required/>
                     <label for="email">Email</label>
                 </div>
                 <div class="field">
-                    <input type="text" name="edrpou" id="edrpou" placeholder="" required/>
+                    <input onChange={(e)=>setPass(e.target.value)} value={pass} type="password" name="password" id="password" placeholder="" required/>
                     <label for="name">Пароль</label>
                 </div>              
-                <button type="submit" class="btn "><span>Вхід</span></button>
+                <button type="submit" class="btn" ><span>Вхід</span></button>
             </form>
         </div>
         <button className='btn-close' onClick={onClose}></button>     

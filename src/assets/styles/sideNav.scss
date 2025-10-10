@@ -1,0 +1,85 @@
+@use './colors.scss' as *;
+
+.nav-container {
+    position: fixed;
+    height: 90vh;
+    top: 50px;
+    left: 30px;
+}
+
+aside {
+    height: 100%;
+}
+
+.nav-wrap {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    justify-content: space-between;
+}
+
+.top {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 50px;
+
+}
+
+.nav-logo-wrap {
+    width: 55px;
+
+
+    .only-logo {
+        object-fit: cover;
+    }
+
+}
+
+.main-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.nav-item {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: $primari_white_color;
+    border: none;
+    text-align: center;
+    position: relative;
+
+    .link-a {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        text-decoration: none;
+
+        &.active {
+            background-color: $title_accent_color;
+
+            .nav-icon {
+                color: $primari_white_color;
+            }
+        }
+    }
+
+    &:hover {
+        background-color: $title_accent_color;
+
+        .nav-icon {
+            color: $primari_white_color;
+        }
+    }
+}
+
+.nav-icon {
+    color: $black-color;
+    font-size: 1.5rem;
+}

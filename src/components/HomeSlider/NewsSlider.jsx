@@ -44,6 +44,7 @@ export default function NewsSlider() {
   };
   return (
     <div className="slider-container">
+      <h4>Новини НСЗУ</h4>
     <Slider {...settings}>
     {mockNews.map((item, index) => (
           <div key={index} className="slide-wrapper">

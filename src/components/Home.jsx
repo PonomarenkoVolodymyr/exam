@@ -38,13 +38,12 @@ const Home = () => {
   const handleModalClose = () => {
     setActiveModal(null)
   }
+    
   return (
     <div className='container'>
       <header>
         <div className='logo-wrap'>
-            <a href="#">
-            <img src={logo} alt="logo" />
-            </a>             
+             <NavLink to={'/'}> <img src={logo} alt="logo" /></NavLink>            
         </div>        
         <ul className='nav'>
             <li onClick={()=>handleModalOpen('product')}>Продукт</li>
