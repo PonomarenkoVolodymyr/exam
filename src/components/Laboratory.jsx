@@ -3,7 +3,7 @@ import devImg from '../assets/img/developing.webp'
 
 const Laboratory = () => {
   return (
-    <div className="work-container">
+    <div className="lab-container">
       <div className='dev-wrap'>
         <div className='dev-title'>Сторінка в стадії розробки</div>
         <div className='dev-img-wrap'>

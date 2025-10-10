@@ -73,13 +73,12 @@ function App() {
       <Routes>
         <Route path="/" element={isLogIn ? <Navigate to="/cabinet/clinic" replace /> : <Home />} />
          
-        <Route path="/cabinet" element={<Layout />}>
-          {/* <Route path="clinic" element={<Clinic />} /> */}
+        <Route path="/cabinet" element={<Layout />}>          
           <Route path="clinic" element={<Clinic />}>
+            <Route index element={<Navigate to="search" replace />} />
             <Route path="search" element={<SearchPatient />} />
             <Route path="create" element={<CreatePatient />} />
             <Route path="declarations" element={<Declarations />} />
-            <Route index element={<SearchPatient />} />
           </Route>
 
 
@@ -87,7 +86,7 @@ function App() {
           <Route path="laboratory" element={<Laboratory />} />          
           <Route index element={<Navigate to="clinic" replace />} />
         </Route>
-
+        
   <Route path="*" element={<NotFound />} />
 </Routes>
       </BrowserRouter>

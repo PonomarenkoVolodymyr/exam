@@ -1,20 +1,39 @@
 @use '../colors.scss' as *;
 
-.work-container {
+.clinic-container {
     margin: 145px 50px 100px 110px;
     height: 70vh;
-    // border-radius: 40px;
+    border-radius: 40px;
+    // border: 1px solid $text-color;
 
 }
 
-.clinic-nav-wrap {
+.clinic-wrap {
+    display: flex;
+    text-align: center;
+    gap: 20px;
+    width: 100%;
+    height: 100%;
     position: relative;
+}
+
+.clinic-outlet {
+    flex: 0 0 70%; // занимает 60% ширины
+    min-width: 0; // предотвращает переполнение
+}
+
+// Правая колонка - 40%
+.clinic-meet {
+    flex: 0 0 30%;
+    display: flex;
+    flex-direction: column;
+    gap: 30px; // отступ между навигацией и MeetingPlaner
 }
 
 .clinic-nav {
     position: absolute;
-    left: 0;
-    top: -140px;
+    left: 35px;
+    top: -80px;
 
     display: flex;
     gap: 20px;

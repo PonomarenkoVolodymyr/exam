@@ -1,10 +1,17 @@
 import '../assets/styles/clinicStyles/clinic.scss'
 import { NavLink, Outlet } from 'react-router-dom'
+import MeetingPlaner from './ClinicComponents/MeetingPlaner'
 const Clinic = () => { 
   
   return (
-    <div className='work-container'>
-      <div className='clinic-nav-wrap'>
+    <div className='clinic-container'>
+      <div className='clinic-wrap'>
+        <div className="clinic-outlet">
+          <Outlet/>
+        </div>
+        <div className="clinic-meet">        
+          <MeetingPlaner/>
+        </div>
         <ul className='clinic-nav'>
             <li>
               <NavLink className='clinic-nav-btn'  to={'/cabinet/clinic/search'}>Пошук пацієнта</NavLink>             
@@ -16,10 +23,7 @@ const Clinic = () => {
               <NavLink className='clinic-nav-btn'  to={'/cabinet/clinic/declarations'}>декларації</NavLink>                
             </li>
         </ul>
-      </div>
-      
-      <Outlet/>    
-     
+      </div> 
     </div>
   )
 }
