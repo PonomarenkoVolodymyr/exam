@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import Login from './Login'
 import '../assets/styles/styles.scss'
 import '../assets/styles/home.scss'
@@ -9,27 +9,13 @@ import AboutUs from './modals/AboutUs'
 import Support from './modals/Support'
 import Connection from './modals/Connection'
 import NewsSlider from './HomeSlider/NewsSlider'
+import { useModal } from '../hooks/useModal'
 
-const Home = () => {
-  const [showLogin, setShowLogin] = useState(false)
-  const [showСonnect, setShowConnect] = useState(false)
-  const [activeModal, setActiveModal] = useState('')
-  
-
-  const handleLoginClick = () => {
-    setShowLogin(true)
-  }
-
-  const handleCloseLogin = () => {
-    setShowLogin(false)
-  }
-  const handleConnectClick = () => {
-    setShowConnect(true)
-  }
-
-  const handleCloseConnect = () => {
-    setShowConnect(false)
-  }
+const Home = () => { 
+  const [activeModal, setActiveModal] = useState('')  
+  const showLogin = useModal()
+  const showСonnect = useModal()
+ 
 
   const handleModalOpen = (modalName) => {
     setActiveModal(modalName)
@@ -50,7 +36,7 @@ const Home = () => {
             <li onClick={()=>handleModalOpen('about')}>Про нас</li>
             <li onClick={()=>handleModalOpen('support')}>Підтримка</li>
         </ul>
-        <button className='btn'  type='button' onClick={handleLoginClick} title='Вхід в систему'>
+        <button className='btn'  type='button' onClick={showLogin.open} title='Вхід в систему'>
             Увійти
         </button>
       </header>
@@ -60,7 +46,7 @@ const Home = () => {
             <p className='sub-title'>Керуйте всіма процесами завдяки нашій простій і комплексній системі</p>
         </hgroup>
         <div className='button-group'>
-            <button className='btn' onClick={handleConnectClick} type='button' title='Надіслати заявку на підключення'>
+            <button className='btn' onClick={showСonnect.open} type='button' title='Надіслати заявку на підключення'>
                 Підключитись
             </button>
             <NavLink className='btn' to={'https://www.youtube.com/channel/UCWEiuvYhi7CByHLjihqn0mw'} target='blank_'  title='Перейти до навчальних матеріалів на YouTube'>Навчальні матеріали</NavLink>           
@@ -70,8 +56,8 @@ const Home = () => {
       {activeModal === 'product' && <Product onClose={handleModalClose} />}
       {activeModal === 'about' && <AboutUs onClose={handleModalClose} />}
       {activeModal === 'support' && <Support onClose={handleModalClose} />}
-      {showLogin && <Login onClose={handleCloseLogin} />}
-      {showСonnect && <Connection onClose={handleCloseConnect} />}
+      {showLogin.isOpen && <Login onClose={showLogin.close} />}
+      {showСonnect.isOpen && <Connection onClose={showСonnect.close} />}
       
     </div>
   )

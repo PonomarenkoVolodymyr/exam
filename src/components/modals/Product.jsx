@@ -1,10 +1,11 @@
 import '../../assets/styles/homePageModals.scss'
+import { handleOverlayClick } from '../../helper'
 
 
 const Product = ({ onClose }) => {
   return (
     <>
-        <div className='overlay'></div>
+        <div className='overlay' onClick={(e)=>handleOverlayClick(e, onClose)}></div>
         <div className="wrap">
             <h3>Продукт</h3>   
             <p className='modal-text'>Наша медична система — це сучасне рішення, створене для покращення щоденної роботи лікарень та лікарів. </p>

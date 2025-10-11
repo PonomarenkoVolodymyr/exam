@@ -1,4 +1,3 @@
-// components/MeetingPlaner/MeetingPlaner.jsx
 import { useEffect, useState } from 'react';
 
 import CreatingMeet from '../modals/CreatingMeet';
@@ -6,13 +5,14 @@ import MeetItem from './MeetItem';
 import { HiArrowUpRight } from "react-icons/hi2";
 import '../../assets/styles/clinicStyles/meetingPlaner.scss';
 import { getMeetingsList } from '../../services/meetingService';
+import { useModal } from '../../hooks/useModal';
+import MeetsModal from '../modals/MeetsModal';
 
-const MeetingPlaner = () => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
+const MeetingPlaner = () => {  
   const [meetings, setMeetings] = useState([]);
+  const createMeetModal = useModal();
+  const showListModal = useModal();
 
-
-  // Простая загрузка без хука
   const loadMeets = async () => {
     try {
       const data = await getMeetingsList();
@@ -25,27 +25,19 @@ const MeetingPlaner = () => {
     loadMeets();
   }, []);
 
-  const handleOpenModal = () => {
-    setIsModalOpen(true);
+  
+  const handleCloseCreateModal = () => {
+    createMeetModal.close();
+    loadMeets(); 
   };
-
-  const handleCloseModal = () => {
-    setIsModalOpen(false);
-    loadMeets()
-  }; 
-
-  const hendleRefreshList = ()=>{
-    loadMeets()
-  }
-
 
   return (
     <div className='meeting-container'>
       <div>
         <h3 className='title-meet'>Найближчі події</h3>
-        <div className='all-meets' title='Показати всі події'>
-          <HiArrowUpRight className='arrow-meets'/> 
-        </div>
+        <button className='all-meets' type='button' onClick={showListModal.open} title='Показати всі події'>
+          <HiArrowUpRight className='arrow-meets' /> 
+        </button>
         <div className='meet-wrap'>          
           {meetings.length === 0 ? (
             <div className='no-meets'>Подій немає</div>
@@ -59,12 +51,11 @@ const MeetingPlaner = () => {
                     title={meeting.topic}
                     comment={meeting.comment}
                     id={meeting.id}
-                    hendleRefreshList={hendleRefreshList}
+                    refreshList={loadMeets}
                   />
                 </li>
               ))}
-            </ul>
-            
+            </ul>            
           )}
           {meetings.length > 4 && (
             <div className="more-events">
@@ -74,11 +65,12 @@ const MeetingPlaner = () => {
         </div>
       </div>
       
-      <button onClick={handleOpenModal} className='btn-meet'>
+      <button onClick={createMeetModal.open} className='btn-meet'>
         Створити подію
       </button>
       
-      {isModalOpen && <CreatingMeet onClose={handleCloseModal}/>}          
+      {createMeetModal.isOpen && <CreatingMeet onClose={handleCloseCreateModal}/>}          
+      {showListModal.isOpen && <MeetsModal meetings={meetings} onClose={showListModal.close} refreshList={loadMeets}/>}          
     </div>
   );
 };

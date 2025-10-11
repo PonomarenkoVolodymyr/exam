@@ -1,9 +1,10 @@
 import '../../assets/styles/homePageModals.scss'
+import { handleOverlayClick } from '../../helper'
 
 const Support = ({ onClose }) => {
     return (
       <>
-          <div className='overlay'></div>
+          <div className='overlay' onClick={(e)=>handleOverlayClick(e, onClose)}></div>
           <div className="wrap">
               <h3>Підтримка</h3>   
               <p className='modal-text'> Наша технічна підтримка завжди на зв’язку та готова допомогти вирішити будь-яке питання.</p>

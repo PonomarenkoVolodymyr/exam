@@ -72,6 +72,7 @@ const SearchPatient = () => {
           <input 
             type="text" 
             name="secondName" 
+            id="secondName" 
             value={patientData.secondName}
             onChange={handleInputChange}
             placeholder="" 
@@ -83,6 +84,7 @@ const SearchPatient = () => {
           <input 
             type="text" 
             name="firstName" 
+            id="firstName" 
             value={patientData.firstName}
             onChange={handleInputChange}
             placeholder="" 
@@ -94,6 +96,7 @@ const SearchPatient = () => {
           <input 
             type="text" 
             name="birthDate" 
+            id="birthDate" 
             value={patientData.birthDate}
             onChange={handleInputChange}
             placeholder="" 

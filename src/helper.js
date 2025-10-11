@@ -43,3 +43,10 @@ export const dateForUser = (dateStr) => {
     
     return `${formattedHours}:${formattedMinutes}`;
   };
+
+
+  export const handleOverlayClick = (e, onClose) => {
+    if (e.target === e.currentTarget) {
+        onClose();
+    }
+};

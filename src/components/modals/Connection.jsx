@@ -2,6 +2,7 @@
 import { toast } from 'react-toastify';
 import '../../assets/styles/login.scss'
 import  { useState } from 'react'
+import { handleOverlayClick } from '../../helper';
 
 const Connection = ({onClose}) => {
   const [formInProgress, setFormInProgress] = useState(false)
@@ -127,15 +128,10 @@ const Connection = ({onClose}) => {
     }
   }
 
-  const handleOverlayClick = (e) => {
-    if (e.target === e.currentTarget) {
-      onClose()
-    }
-  }
 
   return (
     <>
-      <div className='overlay' onClick={handleOverlayClick}></div>
+      <div className='overlay' onClick={(e)=>handleOverlayClick(e, onClose)}></div>
       <div className="login-wrap">
         <button className='btn-close' onClick={onClose}></button>
         <h2>Надішліть нам інформацію про Ваш заклад</h2>
@@ -146,6 +142,7 @@ const Connection = ({onClose}) => {
               <input 
                 type="text" 
                 name="institutionName" 
+                id='institutionName'
                 value={formData.institutionName}
                 onChange={handleInputChange}
                 placeholder="" 
@@ -157,6 +154,7 @@ const Connection = ({onClose}) => {
               <input 
                 type="text" 
                 name="edrpou" 
+                id='edrpou'
                 value={formData.edrpou}
                 onChange={handleInputChange}
                 placeholder="" 
@@ -167,7 +165,8 @@ const Connection = ({onClose}) => {
             <div className="field">
               <input 
                 type="text" 
-                name="directorName" 
+                name="directorName"
+                id='directorName'
                 value={formData.directorName}
                 onChange={handleInputChange}
                 placeholder="" 
@@ -179,6 +178,7 @@ const Connection = ({onClose}) => {
               <input 
                 type="tel" 
                 name="phone" 
+                id='phone'
                 value={formData.phone}
                 onChange={handleInputChange}
                 placeholder="" 
@@ -189,7 +189,8 @@ const Connection = ({onClose}) => {
             <div className="field">
               <input 
                 type="email" 
-                name="email" 
+                name="email"
+                id='email' 
                 value={formData.email}
                 onChange={handleInputChange}
                 placeholder="" 
@@ -201,6 +202,7 @@ const Connection = ({onClose}) => {
               <input 
                 type="text" 
                 name="comment" 
+                id='comment'
                 value={formData.comment}
                 onChange={handleInputChange}
                 placeholder="" 

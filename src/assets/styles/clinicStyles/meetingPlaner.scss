@@ -1,4 +1,5 @@
 @use '../colors.scss' as *;
+@use "sass:color";
 
 .meeting-container {
     background-color: $grey_color;
@@ -21,8 +22,6 @@
     margin-bottom: 40px;
 }
 
-
-
 .all-meets {
     width: 30px;
     height: 30px;
@@ -32,22 +31,29 @@
     right: 60px;
     cursor: pointer;
     transition: all 0.2s ease;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background-color: transparent;
 
     &:hover {
         background-color: $accent_color;
 
         .arrow-meets {
             color: $primari_white_color;
+
         }
     }
 
     .arrow-meets {
         color: $text-color;
-        position: absolute;
-        top: 7px;
-        right: 7px;
+
+        font-size: 20px;
     }
 }
+
 
 .meet-wrap {
     height: calc(100% - 80px);
@@ -70,7 +76,7 @@
     font-style: normal;
     font-weight: 400;
     padding: 10px 20px;
-    color: $white_color;
+    color: $primari_white_color;
     font-size: 1rem;
     background-color: $orange_color;
     border-radius: 40px;
@@ -80,7 +86,7 @@
 
     &:hover {
         color: $primari_white_color;
-        background-color: darken($orange_color, 10%);
+        background-color: color.mix(black, $orange_color, 10%);
     }
 }
 

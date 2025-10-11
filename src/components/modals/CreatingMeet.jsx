@@ -2,7 +2,7 @@ import { toast } from 'react-toastify';
 import '../../assets/styles/login.scss'
 import { useState } from 'react'
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
-import { dateForDB, timeToMinutes } from '../../helper';
+import { dateForDB, handleOverlayClick, timeToMinutes } from '../../helper';
 import { auth, db } from '../../firebase';
 
 const MeetingModal = ({ onClose }) => {
@@ -173,15 +173,11 @@ const MeetingModal = ({ onClose }) => {
     }
   };
 
-  const handleOverlayClick = (e) => {
-    if (e.target === e.currentTarget) {
-      onClose();
-    }
-  };
+ 
 
   return (
     <>
-      <div className='overlay' onClick={handleOverlayClick}></div>
+      <div className='overlay' onClick={(e)=>handleOverlayClick(e, onClose)}></div>
       <div className="login-wrap">
         <button className='btn-close' onClick={onClose}></button>
         <h2>Створення нової зустрічі</h2>
@@ -192,6 +188,7 @@ const MeetingModal = ({ onClose }) => {
               <input 
                 type="text" 
                 name="date" 
+                id='date'
                 value={formData.date}
                 onChange={handleInputChange}
                 placeholder="" 
@@ -203,7 +200,8 @@ const MeetingModal = ({ onClose }) => {
             <div className="field">
               <input 
                 type="text" 
-                name="time" 
+                name="time"
+                id='time' 
                 value={formData.time}
                 onChange={handleInputChange}
                 placeholder="" 
@@ -215,7 +213,8 @@ const MeetingModal = ({ onClose }) => {
             <div className="field">
               <input 
                 type="text" 
-                name="topic" 
+                name="topic"
+                id='topic' 
                 value={formData.topic}
                 onChange={handleInputChange}
                 placeholder="" 
@@ -226,7 +225,8 @@ const MeetingModal = ({ onClose }) => {
             <div className="field">
               <input 
                 type="text" 
-                name="comment" 
+                name="comment"
+                id='comment' 
                 value={formData.comment}
                 onChange={handleInputChange}
                 placeholder="" 

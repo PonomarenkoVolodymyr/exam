@@ -24,8 +24,6 @@
 
 }
 
-// .meet-start {}
-
 .meet-data {
     font-size: 12px;
     margin-bottom: 3px;
@@ -51,9 +49,23 @@
     text-overflow: ellipsis;
     line-height: 1.4;
     max-height: 2.8em;
-    word-break: break-all; // ломает длинные слова
-    overflow-wrap: break-word; // переносит длинные слова
+    word-break: break-all; // розділяє довгі слова
+    overflow-wrap: break-word; // переносить довгі слова
     word-wrap: break-word; //
+}
+
+.meet-title--full {
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
+    max-height: none;
+}
+
+.meet-text--full {
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
+    max-height: none;
 }
 
 .meet-title {
@@ -68,26 +80,6 @@
     -webkit-line-clamp: 1;
     color: #666;
 }
-
-// .meet-title {
-//     text-align: left;
-//     font-size: 1rem;
-//     margin-bottom: 7px;
-// }
-
-// .meet-text {
-//     text-align: left;
-//     font-size: 0.9rem;
-// }
-
-// .meet-text,
-// .meet-title {
-//     display: -webkit-box;
-//     -webkit-line-clamp: 2; // ограничение 2 строки
-//     -webkit-box-orient: vertical;
-//     overflow: hidden;
-//     text-overflow: ellipsis;
-// }
 
 .meet-icon-wrap {
     width: 27px;
