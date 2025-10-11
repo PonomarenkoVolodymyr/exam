@@ -1,28 +1,30 @@
 import '../assets/styles/clinicStyles/clinic.scss'
 import { NavLink, Outlet } from 'react-router-dom'
 import MeetingPlaner from './ClinicComponents/MeetingPlaner'
+import { useHeaderScroll } from '../hooks/useHeaderScroll'
 const Clinic = () => { 
   
+   const  isSticky = useHeaderScroll(30)
+
   return (
     <div className='clinic-container'>
       <div className='clinic-wrap'>
-        <div className="clinic-outlet">
-          <Outlet/>
-        </div>
-        <div className="clinic-meet">        
-          <MeetingPlaner/>
-        </div>
-        <ul className='clinic-nav'>
-            <li>
-              <NavLink className='clinic-nav-btn'  to={'/cabinet/clinic/search'}>Пошук пацієнта</NavLink>             
-            </li>
-            <li>
-            <NavLink className='clinic-nav-btn'  to={'/cabinet/clinic/create'}>Створити пацієнта</NavLink>              
-            </li>
-            <li>
-              <NavLink className='clinic-nav-btn'  to={'/cabinet/clinic/declarations'}>декларації</NavLink>                
-            </li>
+        <ul className={`clinic-nav ${isSticky ? "stiky" : ""}` }>                      
+              <li>
+                <NavLink className='clinic-nav-btn'  to={'/cabinet/clinic/search'}>Пошук пацієнта</NavLink>             
+              </li>
+              <li>
+              <NavLink className='clinic-nav-btn'  to={'/cabinet/clinic/create'}>Створити пацієнта</NavLink>              
+              </li>             
         </ul>
+        <div className='work-space'>
+          <div className="clinic-outlet">
+            <Outlet/>
+          </div>
+          <div className="clinic-meet">        
+            <MeetingPlaner/>
+          </div>     
+        </div>
       </div> 
     </div>
   )

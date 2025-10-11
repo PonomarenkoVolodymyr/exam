@@ -1,0 +1,40 @@
+@use '../colors.scss' as *;
+
+.plink-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+
+    background-color: $primari_white_color;
+    border: 1px solid $text-color;
+    border-radius: 20px;
+    width: 70%;
+    height: 42px;
+
+    margin: 30px auto;
+
+    &:hover {
+        cursor: pointer;
+        background-color: $light-blue-color;
+    }
+
+}
+
+.plink-name,
+.plink-birth {
+    display: inline-block;
+    color: $black-color;
+    font-size: 1.125rem;
+}
+
+.plink-name {
+    text-transform: capitalize;
+
+}
+
+.plink-title {
+    font-family: "Comfortaa", sans-serif;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}

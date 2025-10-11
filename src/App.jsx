@@ -77,8 +77,7 @@ function App() {
           <Route path="clinic" element={<Clinic />}>
             <Route index element={<Navigate to="search" replace />} />
             <Route path="search" element={<SearchPatient />} />
-            <Route path="create" element={<CreatePatient />} />
-            <Route path="declarations" element={<Declarations />} />
+            <Route path="create" element={<CreatePatient />} />          
           </Route>
 
 

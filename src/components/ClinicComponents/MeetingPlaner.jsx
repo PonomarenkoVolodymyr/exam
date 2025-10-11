@@ -21,6 +21,7 @@ const MeetingPlaner = () => {
       console.error('Error:', error);
     } 
   };
+  
   useEffect(() => {
     loadMeets();
   }, []);

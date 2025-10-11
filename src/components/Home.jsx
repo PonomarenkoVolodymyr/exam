@@ -10,6 +10,10 @@ import Support from './modals/Support'
 import Connection from './modals/Connection'
 import NewsSlider from './HomeSlider/NewsSlider'
 import { useModal } from '../hooks/useModal'
+import Iridescence from './BgAnimate'
+
+
+
 
 const Home = () => { 
   const [activeModal, setActiveModal] = useState('')  
@@ -52,12 +56,14 @@ const Home = () => {
             <NavLink className='btn' to={'https://www.youtube.com/channel/UCWEiuvYhi7CByHLjihqn0mw'} target='blank_'  title='Перейти до навчальних матеріалів на YouTube'>Навчальні матеріали</NavLink>           
         </div>
       </main>
+    
       <NewsSlider/>
       {activeModal === 'product' && <Product onClose={handleModalClose} />}
       {activeModal === 'about' && <AboutUs onClose={handleModalClose} />}
       {activeModal === 'support' && <Support onClose={handleModalClose} />}
       {showLogin.isOpen && <Login onClose={showLogin.close} />}
       {showСonnect.isOpen && <Connection onClose={showСonnect.close} />}
+     
       
     </div>
   )

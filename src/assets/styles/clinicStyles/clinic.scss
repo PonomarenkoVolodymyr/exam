@@ -1,56 +1,78 @@
 @use '../colors.scss' as *;
 
 .clinic-container {
-    margin: 145px 50px 100px 110px;
-    height: 70vh;
+    margin: 30px 50px 100px 120px;
     border-radius: 40px;
-    // border: 1px solid $text-color;
 
 }
 
 .clinic-wrap {
     display: flex;
+    flex-direction: column;
     text-align: center;
-    gap: 20px;
+    gap: 30px;
     width: 100%;
-    height: 100%;
-    position: relative;
+
+}
+
+.work-space {
+    display: flex;
+    gap: 20px;
+    height: 600px;
 }
 
 .clinic-outlet {
-    flex: 0 0 70%; // занимает 60% ширины
-    min-width: 0; // предотвращает переполнение
+    width: 70%;
+
+
 }
 
-// Правая колонка - 40%
+
 .clinic-meet {
     flex: 0 0 30%;
     display: flex;
     flex-direction: column;
-    gap: 30px; // отступ между навигацией и MeetingPlaner
+    gap: 30px;
 }
 
 .clinic-nav {
-    position: absolute;
-    left: 35px;
-    top: -80px;
+    position: sticky;
+    top: 30px;
+    padding: 20px;
+    border-radius: 30px;
+
 
     display: flex;
     gap: 20px;
     text-align: center;
+    z-index: 10;
+
+    &.stiky {
+        position: sticky;
+        top: 30px;
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(3px);
+    }
+
 }
 
 .clinic-nav-btn {
     font-family: 'Roboto', sans-serif;
     font-style: normal;
     font-weight: 400;
-    padding: 13px 20px;
+    display: inline-block;
+    text-align: center;
+
+    height: 50px;
+    line-height: 50px;
+    padding: 0 20px;
     color: $text-color;
     font-size: 1.1rem;
     background-color: transparent;
     border: 1px solid $text-color;
     border-radius: 40px;
     text-decoration: none;
+
 
     &.active {
         color: $white_color;
@@ -64,4 +86,35 @@
         border-color: $accent_color ;
     }
 
+}
+
+@media (max-width: 950px) {
+    // .clinic-nav {
+    //     flex-direction: column;
+    //     align-items: start;
+    //     gap: 10px;
+
+    // }
+
+    .clinic-nav-btn {
+
+        height: 30px;
+        line-height: 30px;
+        padding: 0 10px;
+        color: $text-color;
+        font-size: 0.9rem;
+        background-color: transparent;
+        border: 1px solid $text-color;
+        border-radius: 40px;
+        text-decoration: none;
+    }
+}
+
+@media (max-width: 830px) {
+    .clinic-nav {
+        flex-direction: column;
+        align-items: start;
+        gap: 10px;
+
+    }
 }
