@@ -12,7 +12,10 @@
     width: 70%;
     height: 42px;
 
-    margin: 30px auto;
+    margin: 10px auto;
+    text-decoration: none;
+
+
 
     &:hover {
         cursor: pointer;
@@ -26,11 +29,11 @@
     display: inline-block;
     color: $black-color;
     font-size: 1.125rem;
+    text-decoration: none;
 }
 
 .plink-name {
     text-transform: capitalize;
-
 }
 
 .plink-title {

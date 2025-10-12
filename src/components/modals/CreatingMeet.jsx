@@ -14,7 +14,7 @@ const MeetingModal = ({ onClose }) => {
     comment: ''    
   })
  
-  // Функция для форматирования даты в ДД.ММ.ГГГГ
+  // Фарматування даты в ДД.ММ.РРРР
   const formatDate = (dateString) => {
     if (!dateString) return ''
     
@@ -35,7 +35,7 @@ const MeetingModal = ({ onClose }) => {
     return formattedDate
   }
 
-  // Функция для форматирования времени в ЧЧ:ХХ
+  // Форматування часу в  ЧЧ:ХХ
   const formatTime = (timeString) => {
     if (!timeString) return ''
     
@@ -53,19 +53,19 @@ const MeetingModal = ({ onClose }) => {
     return formattedTime
   }
 
-  // Валидация времени (ЧЧ:ХХ формат)
+  //Валідація часу
   const isValidTime = (time) => {
     const timeRegex = /^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/;
     return timeRegex.test(time);
   }
 
-  // Валидация даты (ДД.ММ.ГГГГ формат)
+  // ВАлідація дати
   const isValidDate = (date) => {
     const dateRegex = /^(0[1-9]|[12][0-9]|3[01])\.(0[1-9]|1[0-2])\.\d{4}$/;
     return dateRegex.test(date);
   }
 
-  // Обработчик изменения полей формы
+  // Обробка змін поля
   const handleInputChange = (e) => {
     const { name, value } = e.target
     
@@ -121,14 +121,14 @@ const MeetingModal = ({ onClose }) => {
     }
   };
 
-  // Обработчик отправки формы
+  // Обробка відправки форми
   const handleSubmit = async (e) => {
     e.preventDefault(); // ← ВАЖНО!
     
     if (formInProgress) return;
     setFormInProgress(true);
 
-    // Валидация полей
+    // Валідація перед відправкою
     if (!isValidDate(formData.date)) {
       toast.error("Введіть коректну дату у форматі ДД.ММ.ГГГГ");
       setFormInProgress(false);
@@ -151,7 +151,7 @@ const MeetingModal = ({ onClose }) => {
       const result = await sendMeetingToDB(formData);
       
       if (result.success) {
-        // Очищаем форму
+        // Сброс форми
         setFormData({
           date: '',
           time: '',
@@ -159,10 +159,10 @@ const MeetingModal = ({ onClose }) => {
           comment: ''         
         });
 
-        // Закрываем модалку через 2 секунды после отправки
+        // Закриваємо модалку через 1с
         setTimeout(() => {
           onClose();
-        }, 2000);
+        }, 1000);
       }
       
     } catch (error) {
@@ -180,7 +180,7 @@ const MeetingModal = ({ onClose }) => {
       <div className='overlay' onClick={(e)=>handleOverlayClick(e, onClose)}></div>
       <div className="login-wrap">
         <button className='btn-close' onClick={onClose}></button>
-        <h2>Створення нової зустрічі</h2>
+        <h2>Створення події</h2>
        
         <div className="form-wrap">
           <form onSubmit={handleSubmit} id="meeting-form" name="meeting_form">
@@ -220,7 +220,7 @@ const MeetingModal = ({ onClose }) => {
                 placeholder="" 
                 required
               />
-              <label htmlFor="topic">Тема зустрічі</label>
+              <label htmlFor="topic">Тема події</label>
             </div>
             <div className="field">
               <input 

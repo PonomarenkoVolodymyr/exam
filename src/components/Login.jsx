@@ -3,7 +3,7 @@ import '../assets/styles/login.scss'
 import {auth} from '../firebase'
 import {signInWithEmailAndPassword} from 'firebase/auth';
 import { toast } from 'react-toastify';
-import { NavLink } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 const Login = ({onClose }) => {
   const [userEmail, setUserEmail]=useState('')
@@ -20,7 +20,7 @@ const Login = ({onClose }) => {
         );
         
         toast.success(`Вхід виконано:  ${userCredential.user.email}`);
-        <NavLink to={'/cabinet'}></NavLink>
+        <Link to={'/cabinet'}></Link>
         return console.log(userCredential.user);
         
         

@@ -5,3 +5,7 @@ body {
   background-attachment: fixed;
   overflow-y: scroll;
 }
+
+.modal-open {
+  overflow: hidden;
+}

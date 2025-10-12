@@ -67,7 +67,7 @@ const MeetingPlaner = () => {
       </div>
       
       <button onClick={createMeetModal.open} className='btn-meet'>
-        Створити подію
+        + Подія
       </button>
       
       {createMeetModal.isOpen && <CreatingMeet onClose={handleCloseCreateModal}/>}          

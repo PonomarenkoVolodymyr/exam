@@ -15,7 +15,7 @@ export const findPatient = async (searchData) => {
 
     const userId = auth.currentUser.uid
 
-    // 🔍 створюємо запит у Firebase
+    // Створюэмо запит до бд
     const q = query(
       collection(db, 'patients'),
       where('userId', '==', userId),

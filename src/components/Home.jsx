@@ -3,17 +3,13 @@ import Login from './Login'
 import '../assets/styles/styles.scss'
 import '../assets/styles/home.scss'
 import logo from '../assets/img/logo.webp'
-import { NavLink } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import Product from './modals/Product'
 import AboutUs from './modals/AboutUs'
 import Support from './modals/Support'
 import Connection from './modals/Connection'
 import NewsSlider from './HomeSlider/NewsSlider'
 import { useModal } from '../hooks/useModal'
-import Iridescence from './BgAnimate'
-
-
-
 
 const Home = () => { 
   const [activeModal, setActiveModal] = useState('')  
@@ -33,7 +29,7 @@ const Home = () => {
     <div className='container'>
       <header>
         <div className='logo-wrap'>
-             <NavLink to={'/'}> <img src={logo} alt="logo" /></NavLink>            
+             <Link to={'/'}> <img src={logo} alt="logo" /></Link>            
         </div>        
         <ul className='nav'>
             <li onClick={()=>handleModalOpen('product')}>Продукт</li>
@@ -53,7 +49,7 @@ const Home = () => {
             <button className='btn' onClick={showСonnect.open} type='button' title='Надіслати заявку на підключення'>
                 Підключитись
             </button>
-            <NavLink className='btn' to={'https://www.youtube.com/channel/UCWEiuvYhi7CByHLjihqn0mw'} target='blank_'  title='Перейти до навчальних матеріалів на YouTube'>Навчальні матеріали</NavLink>           
+            <Link className='btn' to={'https://www.youtube.com/channel/UCWEiuvYhi7CByHLjihqn0mw'} target='blank_'  title='Перейти до навчальних матеріалів на YouTube'>Навчальні матеріали</Link>           
         </div>
       </main>
     

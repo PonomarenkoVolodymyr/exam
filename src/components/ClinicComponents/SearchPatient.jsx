@@ -3,8 +3,11 @@ import { useState } from 'react'
 import '../../assets/styles/clinicStyles/serch.scss'
 import { findPatient } from '../../services/findPatientService'
 import PatientLink from './PatientLink'
+import { Link } from 'react-router-dom'
+
 
 const SearchPatient = () => {
+  
   const [patientData, setPatientData] = useState({
     firstName: '',
     secondName: '',
@@ -41,12 +44,19 @@ const SearchPatient = () => {
     try {
       const results = await findPatient(patientData)
       setSearchResults(results)
-      console.log('🔍 Результати пошуку:', results)
+      console.log('Результати пошуку:', results)
     } catch (error) {
       console.error(error)
     }
   }
 
+  // Запис пацієнта в сешнстор
+  
+  const patientToStorege = (curPat)=>{
+    sessionStorage.setItem('currentPatient', JSON.stringify(curPat));
+  }
+ 
+ 
   return (
     <div className="search-patient">
       <h3 className='title-search'>Введіть дані пацієнта</h3>
@@ -57,6 +67,7 @@ const SearchPatient = () => {
             name="secondName" 
             value={patientData.secondName}
             onChange={handleInputChange}
+            placeholder=""
             required
           />
           <label htmlFor="secondName">Прізвище</label>
@@ -67,6 +78,7 @@ const SearchPatient = () => {
             name="firstName" 
             value={patientData.firstName}
             onChange={handleInputChange}
+            placeholder=""
             required
           />
           <label htmlFor="firstName">Ім'я</label>
@@ -92,7 +104,14 @@ const SearchPatient = () => {
         <>
           <div className='serh-res'>Знайдено</div>
           {searchResults.map((patient) => (
-            <PatientLink patient={patient} key={patient.id} />
+             <Link 
+             to={`/cabinet/clinic/patient/${patient.id}`}
+             key={patient.id}
+             className="patient-link"
+             onClick={patientToStorege(patient)}
+           >
+             <PatientLink patient={patient} />
+           </Link>
           ))}
         </>
       )}

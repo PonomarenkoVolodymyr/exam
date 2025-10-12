@@ -16,30 +16,29 @@ import Laboratory from "./components/Laboratory";
 import Hospital from "./components/Hospital";
 import SearchPatient from "./components/ClinicComponents/SearchPatient";
 import CreatePatient from "./components/ClinicComponents/CreatePatient";
-import Declarations from "./components/ClinicComponents/Declarations";
+import PatientCard from "./components/ClinicComponents/PatientCard";
 
 
 function App() {
   const [userWidth, setUserWidth] = useState(window.innerWidth);
   const [isLogIn, setIsLogin] = useState(false);
-  const [loading, setLoading] = useState(true); // добавляем состояние загрузки
-
-  // Проверка авторизации
+  const [loading, setLoading] = useState(true); 
+  // Чек авторизації
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       if (user) {
-        // Пользователь авторизован
+        // Авторизован
         setIsLogin(true);
         console.log("User is logged in:", user.email);
       } else {
-        // Пользователь не авторизован
+        // не авторизован
         setIsLogin(false);
         console.log("User is not logged in");
       }
-      setLoading(false); // завершаем загрузку
+      setLoading(false);
     });
 
-    // Очистка подписки при размонтировании
+    // Чистимо підписку 
     return () => unsubscribe();
   }, []);
 
@@ -61,7 +60,7 @@ function App() {
     };
   }, []);
 
-  // Показываем загрузку пока проверяем авторизацию
+  // крутимо лоадер та авторизуємоось
   if (loading) {
     return (
       <Loader/>
@@ -77,7 +76,8 @@ function App() {
           <Route path="clinic" element={<Clinic />}>
             <Route index element={<Navigate to="search" replace />} />
             <Route path="search" element={<SearchPatient />} />
-            <Route path="create" element={<CreatePatient />} />          
+            <Route path="create" element={<CreatePatient />} />
+            <Route path="patient/:patientId" element={<PatientCard />} />     
           </Route>
 
 
