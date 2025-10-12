@@ -44,7 +44,9 @@ export default function NewsSlider() {
   };
   return (
     <div className="slider-container">
-      <h4>Новини НСЗУ</h4>
+    <h4>Новини НСЗУ</h4>
+    <div className="slider-wrap">
+
     <Slider {...settings}>
     {mockNews.map((item, index) => (
           <div key={index} className="slide-wrapper">
@@ -52,6 +54,7 @@ export default function NewsSlider() {
           </div>
         ))}
     </Slider>  
+    </div>
     </div>
     
   );
