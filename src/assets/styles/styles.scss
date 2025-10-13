@@ -30,10 +30,6 @@ img {
     object-fit: cover;
 }
 
-.container {
-    width: min(90%, 1200px);
-    margin: 0 auto;
-}
 
 body {
     font-size: 1rem;
@@ -46,7 +42,7 @@ body {
 
 
 .btn {
-    font-family: 'Roboto', sans-serif;
+    font-family: 'Comfortaa', sans-serif;
     font-style: normal;
     font-weight: 400;
     padding: 10px 20px;
@@ -111,3 +107,7 @@ body {
 .modal-open {
     overflow: hidden;
 }
+
+@media screen and (max-width: 922px) {}
+
+@media screen and (max-width: 576px) {}

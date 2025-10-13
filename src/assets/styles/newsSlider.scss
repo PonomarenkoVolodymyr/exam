@@ -15,6 +15,7 @@
     .slider-wrap {
         width: 90%;
         margin: 0 auto;
+        margin-bottom: 15px;
     }
 
     h4 {
@@ -104,6 +105,21 @@
                     opacity: 1;
                 }
             }
+        }
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .slider-container {
+
+        .slider-wrap {
+            width: 80%;
+            margin-bottom: 30px;
+        }
+
+        .slick-dots {
+            bottom: -65px;
+
         }
     }
 }

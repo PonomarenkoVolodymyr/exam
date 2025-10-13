@@ -4,6 +4,7 @@ import {auth} from '../firebase'
 import {signInWithEmailAndPassword} from 'firebase/auth';
 import { toast } from 'react-toastify';
 import { Link } from 'react-router-dom';
+import { handleOverlayClick } from '../helper';
 
 const Login = ({onClose }) => {
   const [userEmail, setUserEmail]=useState('')
@@ -30,15 +31,16 @@ const Login = ({onClose }) => {
         throw error;
       }
     };
+    
 
   return (
     <>
-    <div className='overlay'></div>
+    <div className='overlay' onClick={(e)=>handleOverlayClick(e, onClose)}></div>
     <div className="login-wrap">
       <h2>Вхід в систему</h2>
      
       <div class="form-wrap">
-            <form onSubmit={loginUser}  name="login">
+            <form className='form-login' onSubmit={loginUser}  name="login" id='login'>
                 <div className="field">
                     <input onChange={(e)=>setUserEmail(e.target.value)} value={userEmail}  type="email" name="email" id="email" placeholder="" required/>
                     <label htmlFor="email">Email</label>

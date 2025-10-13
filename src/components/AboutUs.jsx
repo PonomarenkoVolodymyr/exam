@@ -1,4 +1,4 @@
-import '../../assets/styles/home.scss'
+import '../assets/styles/home.scss'
 const AboutUs = () => {
   
     return (

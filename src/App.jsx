@@ -100,9 +100,8 @@ function App() {
           draggable
           pauseOnHover
           theme="colored"
-          // transition={Bounce}
-        />
-        {userWidth <=565 && <RotateOverlay/>}
+      />
+        {/* {userWidth <=565 && <RotateOverlay/>} */}
       </>
   );
 }

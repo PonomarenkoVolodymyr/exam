@@ -1,20 +1,21 @@
-import Login from './Login'
 import '../assets/styles/styles.scss'
 import '../assets/styles/home.scss'
-import logo from '../assets/img/logo.webp'
-import { Link, NavLink } from 'react-router-dom'
-import Product from './modals/Product'
-import AboutUs from './modals/AboutUs'
-import Support from './modals/Support'
+import { Link } from 'react-router-dom'
+import Product from './Product'
+import AboutUs from './AboutUs'
+import Support from './Support'
 import Connection from './modals/Connection'
 import NewsSlider from './HomeSlider/NewsSlider'
 import { useModal } from '../hooks/useModal'
 import Iridescence from './Iridescence/Iridescence'
+import Footer from './Footer'
+import Header from './Header'
+import Hero from './Hero'
 
 
 
 const Home = () => {   
-  const showLogin = useModal()
+ 
   const showСonnect = useModal()  
 
      
@@ -22,32 +23,19 @@ const Home = () => {
 <>
     
     <div className='bg'>
-      <div className='iridescence-container'>  
-          <Iridescence
-                    
-            mouseReact={true}
-            amplitude={1}
-            speed={1}
-          />
-      </div>
-  </div>
-    <div className='container'>     
-      <header>
-        <div className='logo-wrap'>
-             <Link to={'/'}> <img src={logo} alt="logo" /></Link>            
-        </div>        
-        <ul className='nav'>
-            <li><NavLink to={'product'}>Продукт</NavLink></li>
-            <li><NavLink>Про нас</NavLink></li>
-            <li><NavLink>Підтримка</NavLink></li>
-            <li><NavLink>Новини</NavLink></li>
-        </ul>
-        <button className='btn-login'  type='button' onClick={showLogin.open} title='Вхід в систему'>
-            Вхід
-        </button>
-      </header>
+        <div className='iridescence-container'>  
+            <Iridescence                      
+              mouseReact={true}
+              amplitude={1}
+              speed={1}
+            />
+        </div>
+    </div>
+    <div className='container'> 
+      <Header/>
       <main>
-      <section id='hero'>
+        <Hero/>
+      {/* <section id='hero'>
           <div className='hero-content'>
               <div className='hero-title'>
                 <h1>Революціонізуйте <span>ефективність</span> охорони здоров'я завдяки інноваційним технологіям</h1>
@@ -62,8 +50,11 @@ const Home = () => {
                 </Link>           
               </div>
             </div>
-          <button className='btn-roll down'></button>
-        </section>
+            <a href="#product">
+               <button className='btn-roll down'></button>
+            </a>
+
+        </section> */}
         <section id='product'>
           <Product />        
         </section>
@@ -75,19 +66,9 @@ const Home = () => {
         </section>
         <section id='support'>
           <Support />
-        </section>
-     
-      
-        
+        </section>       
       </main>
-    
-
-
-
-      {showLogin.isOpen && <Login onClose={showLogin.close} />}
-      {showСonnect.isOpen && <Connection onClose={showСonnect.close} />}
-     
-      
+      <Footer/>     
     </div>
   </>
   )

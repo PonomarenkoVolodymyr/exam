@@ -137,7 +137,7 @@ const Connection = ({onClose}) => {
         <h2>Надішліть нам інформацію про Ваш заклад</h2>
        
         <div className="form-wrap">
-          <form onSubmit={handleSubmit} id="customer-info" name="customer_info">
+          <form className='form-login' onSubmit={handleSubmit} id="customer-info" name="customer_info">
             <div className="field">
               <input 
                 type="text" 

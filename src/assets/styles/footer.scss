@@ -1,0 +1,83 @@
+@use './colors.scss' as *;
+
+footer {
+    bottom: 10px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(7px);
+    box-shadow: 0 0 10px 3px rgba(0, 0, 0, 0.2);
+
+
+
+
+}
+
+.footer-wrap {
+    padding: 30px;
+
+    .footer-row {
+        display: flex;
+        justify-content: space-between;
+        text-align: center;
+        margin-bottom: 41px;
+        align-items: center;
+    }
+
+    .rihghts {
+        font-size: 0.875rem;
+        font-weight: 400;
+        color: $black-color;
+    }
+
+}
+
+.socials-list {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+a {
+    font-size: 1.5rem;
+}
+
+.logo-link {
+    width: 100%;
+
+    img {
+
+        object-fit: contain;
+    }
+}
+
+.phone-number {
+
+    &:first-child {
+        margin-bottom: 10px;
+    }
+
+    a {
+        font-size: 1.3rem;
+
+
+    }
+}
+
+@media screen and (max-width:610px) {
+    .footer-row {
+        flex-direction: column;
+        gap: 30px;
+
+        .logo-link {
+            width: 80%;
+
+
+        }
+    }
+
+    .rihghts {
+        text-align: center;
+    }
+
+
+}
