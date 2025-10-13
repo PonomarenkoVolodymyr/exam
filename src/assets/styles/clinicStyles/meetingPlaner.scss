@@ -99,3 +99,20 @@
     font-family: 'Comfortaa', sans-serif;
     font-size: 1rem;
 }
+
+@media screen and (max-width: 1420px) {
+    .meeting-container {
+        padding: 40px;
+    }
+}
+
+@media screen and (max-width: 992px) {
+    .meeting-container {
+        padding: 40px;
+    }
+
+    .all-meets {
+        top: 10px;
+        right: 20px;
+    }
+}

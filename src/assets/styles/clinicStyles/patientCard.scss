@@ -17,6 +17,9 @@
     color: $black-color;
 }
 
+
+
+
 .patient-info {
     display: flex;
     flex-direction: column;
@@ -37,6 +40,7 @@
     font-size: 1.2rem;
     margin-bottom: 10px;
 }
+
 
 .p-title {
     width: 150px;
@@ -73,4 +77,12 @@
     overflow-y: auto;
     scrollbar-width: thin;
     scrollbar-color: $accent_color transparent;
+}
+
+@media screen and (max-width: 1060px) {
+
+    .p-title,
+    .p-value {
+        font-size: 1rem;
+    }
 }

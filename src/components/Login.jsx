@@ -39,7 +39,7 @@ const Login = ({onClose }) => {
     <div className="login-wrap">
       <h2>Вхід в систему</h2>
      
-      <div class="form-wrap">
+      <div className="form-wrap">
             <form className='form-login' onSubmit={loginUser}  name="login" id='login'>
                 <div className="field">
                     <input onChange={(e)=>setUserEmail(e.target.value)} value={userEmail}  type="email" name="email" id="email" placeholder="" required/>
@@ -49,7 +49,7 @@ const Login = ({onClose }) => {
                     <input onChange={(e)=>setPass(e.target.value)} value={pass} type="password" name="password" id="password" placeholder="" required/>
                     <label htmlFor="password">Пароль</label>
                 </div>              
-                <button type="submit" class="btn" ><span>Вхід</span></button>
+                <button type="submit" className="btn" ><span>Вхід</span></button>
             </form>
         </div>
         <button className='btn-close' onClick={onClose}></button>     

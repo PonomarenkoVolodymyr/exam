@@ -21,6 +21,12 @@
     height: 600px;
 }
 
+@media screen and (max-width: 992px) {
+    .work-space {
+        height: 600px;
+    }
+}
+
 .clinic-outlet {
     width: 70%;
 
@@ -29,7 +35,7 @@
 
 
 .clinic-meet {
-    flex: 0 0 30%;
+    width: 30%;
     display: flex;
     flex-direction: column;
     gap: 30px;
@@ -88,26 +94,31 @@
 
 }
 
-@media (max-width: 950px) {
-    // .clinic-nav {
-    //     flex-direction: column;
-    //     align-items: start;
-    //     gap: 10px;
 
-    // }
 
-    .clinic-nav-btn {
+.clinic-nav-btn {
 
-        height: 30px;
-        line-height: 30px;
-        padding: 0 10px;
-        color: $text-color;
-        font-size: 0.9rem;
-        background-color: transparent;
-        border: 1px solid $text-color;
-        border-radius: 40px;
-        text-decoration: none;
+    height: 50px;
+    line-height: 50px;
+    padding: 0 20px;
+    color: $text-color;
+    font-size: 1.3rem;
+    background-color: transparent;
+    border: 1px solid $text-color;
+    border-radius: 40px;
+    text-decoration: none;
+}
+
+
+@media (max-width: 1400px) {
+    .clinic-outlet {
+        width: 50%;
     }
+
+    .clinic-meet {
+        width: 50%;
+    }
+
 }
 
 @media (max-width: 830px) {

@@ -23,10 +23,20 @@
     width: 100%;
 }
 
-form {
+form.search-form {
     margin: 0 auto;
     width: 70%;
+
 }
+
+@media (max-width: 1400px) {
+    form.search-form {
+
+        width: 90%;
+
+    }
+}
+
 
 
 .field {
@@ -89,12 +99,6 @@ form {
 }
 
 .patient-link {
+    width: 100%;
     text-decoration: none;
-}
-
-@media (max-width:1000px) {
-    form {
-
-        width: 95%;
-    }
 }
