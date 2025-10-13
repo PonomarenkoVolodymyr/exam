@@ -50,26 +50,26 @@ function App() {
   }
   return (
     <>
-      <BrowserRouter>
+      <BrowserRouter basename="/exam">
       <Routes>
         <Route path="/" element={isLogIn ? <Navigate to="/cabinet/clinic" replace /> : <Home />} />
-         
-        <Route path="/cabinet" element={<Layout />}>          
-          <Route path="clinic" element={<Clinic />}>
-            <Route index element={<Navigate to="search" replace />} />
-            <Route path="search" element={<SearchPatient />} />
-            <Route path="create" element={<CreatePatient />} />
-            <Route path="patient/:patientId" element={<PatientCard />} />     
+          
+          <Route path="/cabinet" element={<Layout />}>          
+            <Route path="clinic" element={<Clinic />}>
+              <Route index element={<Navigate to="search" replace />} />
+              <Route path="search" element={<SearchPatient />} />
+              <Route path="create" element={<CreatePatient />} />
+              <Route path="patient/:patientId" element={<PatientCard />} />     
+            </Route>
+
+
+            <Route path="hospital" element={<Hospital />} />
+            <Route path="laboratory" element={<Laboratory />} />          
+            <Route index element={<Navigate to="clinic" replace />} />
           </Route>
-
-
-          <Route path="hospital" element={<Hospital />} />
-          <Route path="laboratory" element={<Laboratory />} />          
-          <Route index element={<Navigate to="clinic" replace />} />
-        </Route>
         
-  <Route path="*" element={<NotFound />} />
-</Routes>
+        <Route path="*" element={<NotFound />} />
+      </Routes>
       </BrowserRouter>
       <ToastContainer
           position="top-right"
