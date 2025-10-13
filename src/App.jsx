@@ -6,7 +6,6 @@ import './assets/styles/fonts.scss'
 import './assets/styles/styles.scss'
 import { ToastContainer } from 'react-toastify';
 import NotFound from "./components/NotFound";
-import RotateOverlay from "./components/RotateOverlay";
 import Loader from './components/Loader/index'
 import { auth } from "./firebase"; 
 import { onAuthStateChanged } from "firebase/auth";
@@ -83,8 +82,7 @@ function App() {
           draggable
           pauseOnHover
           theme="colored"
-      />
-        {/* {userWidth <=565 && <RotateOverlay/>} */}
+      />     
       </>
   );
 }

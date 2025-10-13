@@ -17,6 +17,9 @@ const Footer = () => {
                             </a>
                         </div>
                         <div className='contacts'>
+                        <div className="contacts-title">
+                            Зв'язатися з нами
+                        </div>
                           <div className='phone-number'>
                             <a href="tel:380993781520">+38 (099) 378 15 20</a>
                           </div>
