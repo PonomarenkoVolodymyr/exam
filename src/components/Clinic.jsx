@@ -2,6 +2,7 @@ import '../assets/styles/clinicStyles/clinic.scss'
 import { NavLink, Outlet } from 'react-router-dom'
 import MeetingPlaner from './ClinicComponents/MeetingPlaner'
 import { useHeaderScroll } from '../hooks/useHeaderScroll'
+import Contacts from './ClinicComponents/Contacts'
 const Clinic = () => { 
   
    const  isSticky = useHeaderScroll(30)
@@ -24,6 +25,9 @@ const Clinic = () => {
           <div className="clinic-meet">        
             <MeetingPlaner/>
           </div>     
+        </div>
+        <div className='work-space contacts-footer'>
+          <Contacts/>
         </div>
       </div> 
     </div>

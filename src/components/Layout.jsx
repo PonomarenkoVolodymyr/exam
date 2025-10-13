@@ -7,7 +7,8 @@ const Layout = () => {
   return (
     <div className="layout">
       <DoctorInfo/>
-      <SideNav />      
+      <SideNav />
+       
       <main className="main-content">
         <Outlet />
       </main>

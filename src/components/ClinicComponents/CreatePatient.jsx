@@ -127,7 +127,7 @@ const SearchPatient = () => {
   return (
     <div className="search-patient">
       <h3 className='title-search'>Введіть дані пацієнта</h3>
-      <form onSubmit={handleSubmit} id="patient-search" name="patient-search"> 
+      <form class="search-form" onSubmit={handleSubmit} id="patient-search" name="patient-search"> 
         <div className="field">
           <input 
             type="text" 

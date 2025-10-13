@@ -1,0 +1,85 @@
+@use '../colors.scss' as *;
+
+
+footer.contact {
+    bottom: 10px;
+    border-radius: 30px;
+    background: $grey_color;
+    width: 100%;
+    box-shadow: none;
+
+}
+
+.footer-wrap {
+    padding: 20px 40px;
+
+    .footer-row.contacts {
+        display: flex;
+        justify-content: space-between;
+        text-align: center;
+        margin-bottom: 0;
+        align-items: center;
+    }
+
+    .rihghts {
+        font-size: 0.875rem;
+        font-weight: 400;
+        color: $black-color;
+    }
+
+
+
+}
+
+.socials-list {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+
+
+.logo-link {
+    width: 100%;
+
+    img {
+
+        object-fit: contain;
+    }
+}
+
+.phone-number {
+
+    &:first-child {
+        margin-bottom: 10px;
+    }
+
+
+}
+
+.contacts-title {
+    margin-bottom: 5px;
+}
+
+.footer-row.contacts .contacts .phone-number a {
+    font-size: 1rem;
+}
+
+@media screen and (max-width:610px) {
+    .footer-row {
+        flex-direction: column;
+        gap: 30px;
+
+        .logo-link {
+            width: 80%;
+
+
+        }
+    }
+
+    .rihghts {
+        text-align: center;
+    }
+
+
+}

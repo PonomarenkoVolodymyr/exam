@@ -20,7 +20,7 @@ import PatientCard from "./components/ClinicComponents/PatientCard";
 
 
 function App() {
-  const [userWidth, setUserWidth] = useState(window.innerWidth);
+ 
   const [isLogIn, setIsLogin] = useState(false);
   const [loading, setLoading] = useState(true); 
   // Чек авторизації
@@ -42,23 +42,6 @@ function App() {
     return () => unsubscribe();
   }, []);
 
-  // Оригинальный useEffect для ширины окна
-  useEffect(() => {
-    const updateWidth = () => {
-      setTimeout(() => {
-        setUserWidth(window.innerWidth);
-      }, 100);
-    };
-
-    window.addEventListener("resize", updateWidth);
-    window.addEventListener("orientationchange", updateWidth);
-    updateWidth();
-
-    return () => {
-      window.removeEventListener("resize", updateWidth);
-      window.removeEventListener("orientationchange", updateWidth);
-    };
-  }, []);
 
   // крутимо лоадер та авторизуємоось
   if (loading) {
