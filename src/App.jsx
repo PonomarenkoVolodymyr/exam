@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { HashRouter as Router, Routes, Route, Navigate } from "react-router-dom"; 
 
 import Home from "./components/Home";
 import './assets/styles/fonts.scss'
@@ -50,7 +50,7 @@ function App() {
   }
   return (
     <>
-      <BrowserRouter basename="/exam">
+      <Router> 
       <Routes>
         <Route path="/" element={isLogIn ? <Navigate to="/cabinet/clinic" replace /> : <Home />} />
           
@@ -70,7 +70,7 @@ function App() {
         
         <Route path="*" element={<NotFound />} />
       </Routes>
-      </BrowserRouter>
+      </Router>
       <ToastContainer
           position="top-right"
           autoClose={5000}
@@ -88,6 +88,3 @@ function App() {
 }
 
 export default App;
-
-
-
