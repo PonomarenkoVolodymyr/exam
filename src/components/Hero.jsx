@@ -2,10 +2,11 @@ import '../assets/styles/home.scss'
 import { Link } from 'react-router-dom'
 import { useModal } from "../hooks/useModal"
 import Connection from "./modals/Connection"
+import { scrollToSection } from '../helper'
 
 const Hero = () => {
     const showСonnect = useModal()  
-    
+   
   return (
     <section id='hero'>
         <div className='hero-content'>
@@ -23,7 +24,12 @@ const Hero = () => {
             </div>
         </div>
         <a href="#product">
-            <button className='btn-roll down'></button>
+            <button  className='btn-roll down'
+                onClick={(e) => {
+                    e.preventDefault();
+                    scrollToSection('product');
+            }}            
+            ></button>
         </a>
         {showСonnect.isOpen && <Connection onClose={showСonnect.close} />} 
     </section>
